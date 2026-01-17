@@ -50,6 +50,24 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "Click",
+                    "type": "Button",
+                    "id": "dcd18434-8ea5-4bc3-9cc7-51401c48b122",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "MultiTap",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Paddle",
+                    "type": "Value",
+                    "id": "330c9e4a-b74a-411a-94b6-45af37491bfe",
+                    "expectedControlType": "Axis",
+                    "processors": "",
+                    "interactions": "Paddle",
+                    "initialStateCheck": true
                 }
             ],
             "bindings": [
@@ -173,6 +191,50 @@
                     "action": "Throw",
                     "isComposite": false,
                     "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "aa3e3521-a6fe-4e0a-b064-d39ffa13ecab",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard and Mouse",
+                    "action": "Click",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "1D Axis",
+                    "id": "33646a89-9631-4fc9-bf69-4bd4da39adcf",
+                    "path": "1DAxis",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Paddle",
+                    "isComposite": true,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "Negative",
+                    "id": "d7ba7b2c-1d08-4df9-9ab8-ea1393e5d3c6",
+                    "path": "<Keyboard>/downArrow",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard and Mouse",
+                    "action": "Paddle",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "Positive",
+                    "id": "e2d864eb-2e68-45e4-b9b7-896710552edc",
+                    "path": "<Keyboard>/upArrow",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard and Mouse",
+                    "action": "Paddle",
+                    "isComposite": false,
+                    "isPartOfComposite": true
                 }
             ]
         }

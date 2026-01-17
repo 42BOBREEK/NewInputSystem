@@ -1,4 +1,5 @@
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Interactions;
 using UnityEngine;
 
 public class Player : MonoBehaviour
@@ -18,22 +19,23 @@ public class Player : MonoBehaviour
         _playerInput.Player.Pickup.performed += ctx => _objectPicker.PickUp();
         _playerInput.Player.Drop.performed += ctx => _objectPicker.Drop();
         _playerInput.Player.Throw.performed += ctx => _objectPicker.Throw();
+        _playerInput.Player.Click.performed += OnClick;
+        _playerInput.Player.Paddle.performed += OnPaddle;
+    }
+
+    private void OnPaddle(InputAction.CallbackContext context)
+    {
+        print("paddle");
     }
 
     private void OnEnable()
     {
         _playerInput.Enable();
-
-        //_playerInput.Player.Move.performed += OnMove; // неоптимизируемая хуйня
-        //_playerInput.Player.Look.performed += OnLook; // performed не останавливает если закончить двигать мышкой, нужно ещё cancelled, а это уже хуйня
     }
 
     private void OnDisable()
     {
         _playerInput.Disable();
-
-        //_playerInput.Player.Move.performed -= OnMove;
-        //_playerInput.Player.Look.performed -= OnLook;
     }
 
     private void Update()
@@ -67,6 +69,17 @@ public class Player : MonoBehaviour
         transform.Translate(offset);
     }
  
+    private void OnClick(InputAction.CallbackContext context)
+    {
+        if(context.interaction is MultiTapInteraction)
+            StartHeavyAttack();
+    }
+
+    private void StartHeavyAttack()
+    {
+        print("Heavy attack");
+    }
+
     private void OnLook(InputAction.CallbackContext context)
     {
         _lookDirection = context.action.ReadValue<Vector2>();
